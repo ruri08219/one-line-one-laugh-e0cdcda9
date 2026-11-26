@@ -10,6 +10,10 @@ The line is:
 One concrete scene (smartwatch, standing up), one reversal (congratulated
 for the bare minimum), one landing line (the saddest applause... from my
 own wrist — the exact word "wrist" is the turn).
+
+Guards: length 1-140, non-whitespace, single line, no tabs, and no
+leading or trailing whitespace (padding would silently eat the budget
+and blunt the line's first and last words).
 """
 import os
 import sys
@@ -34,6 +38,9 @@ def main():
         return 1
     if not text.strip():
         print("entry must not be only whitespace", file=sys.stderr)
+        return 1
+    if text != text.strip():
+        print("entry must not have leading or trailing whitespace", file=sys.stderr)
         return 1
     if "\n" in text or "\r" in text:
         print("entry must be a single line (no newline characters)", file=sys.stderr)
